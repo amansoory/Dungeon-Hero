@@ -10,11 +10,6 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public void startGame() {
-        model.startGame();
-    }
-
-    @Override
     public void moveUp() {
         model.moveUp();
     }
@@ -32,5 +27,10 @@ public class ControllerImpl implements Controller {
     @Override
     public void moveRight() {
         model.moveRight();
+    }
+
+    @Override
+    public void startGame() {
+        model.startGame();
     }
 }
