@@ -11,7 +11,7 @@ public class View implements FXComponent, Observer {
   private final Controller controller;
   private final Model model;
   private final Stage stage;
-  private boolean isDarkMode = true; // default to dark mode
+  private boolean isDarkMode = true;
 
   public View(Controller controller, Model model, Stage stage) {
     this.controller = controller;

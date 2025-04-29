@@ -49,7 +49,6 @@ public class GameView implements FXComponent {
         BorderPane.setAlignment(scoreLabel, Pos.CENTER);
         root.setTop(scoreLabel);
 
-        // D-Pad button layout
         VBox dpad = new VBox(10);
         HBox middleRow = new HBox(10);
 
