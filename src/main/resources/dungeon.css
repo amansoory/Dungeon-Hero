@@ -1,0 +1,28 @@
+.root {
+    -fx-background-color: #1e1e1e;
+}
+
+.label {
+    -fx-font-size: 20px;
+    -fx-text-fill: white;
+}
+
+.button {
+    -fx-background-color: #444444;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-background-radius: 10;
+}
+
+.root.light-mode {
+    -fx-background-color: #ffffff;
+}
+
+.label.light-mode {
+    -fx-text-fill: black;
+}
+
+.button.light-mode {
+    -fx-background-color: #dddddd;
+    -fx-text-fill: black;
+}

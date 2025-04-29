@@ -5,28 +5,39 @@ import com.comp301.a08dungeon.model.Model;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.VBox;
+import javafx.geometry.Pos;
 
 public class TitleScreenView implements FXComponent {
     private final Controller controller;
     private final Model model;
+    private final View view;
 
-    public TitleScreenView(Controller controller, Model model) {
+    public TitleScreenView(Controller controller, Model model, View view) {
         this.controller = controller;
         this.model = model;
+        this.view = view;
     }
 
     @Override
     public Parent render() {
-        VBox root = new VBox(10);
-        root.setStyle("-fx-alignment:center; -fx-padding:20");
-        Label title     = new Label("Dungeon Crawler");
-        title.setStyle("-fx-font-size:24px; -fx-font-weight:bold;");
-        Label highScore = new Label("High Score: " + model.getHighScore());
+        VBox root = new VBox(20);
+        root.setAlignment(Pos.CENTER);
+
+        Label title = new Label("Arman's Dungeon Crawler");
+        title.setStyle("-fx-font-size: 30px; -fx-text-fill: white;");
+
         Label lastScore = new Label("Last Score: " + model.getCurScore());
-        Button startBtn = new Button("Start Game");
-        startBtn.setOnAction(e -> controller.startGame());
-        root.getChildren().addAll(title, highScore, lastScore, startBtn);
+        lastScore.setStyle("-fx-font-size: 20px; -fx-text-fill: white;");
+
+        Button startButton = new Button("Start Game");
+        startButton.setOnAction(e -> controller.startGame());
+
+        ToggleButton toggleTheme = new ToggleButton("Switch Mode");
+        toggleTheme.setOnAction(e -> view.toggleMode());
+
+        root.getChildren().addAll(title, lastScore, startButton, toggleTheme);
         return root;
     }
 }
