@@ -4,13 +4,12 @@ import com.comp301.a08dungeon.controller.Controller;
 import com.comp301.a08dungeon.model.Model;
 import com.comp301.a08dungeon.model.board.Posn;
 import com.comp301.a08dungeon.model.pieces.*;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.geometry.Pos;
+import javafx.scene.layout.*;
 
 public class GameView implements FXComponent {
     private final Controller controller;
@@ -50,16 +49,34 @@ public class GameView implements FXComponent {
         BorderPane.setAlignment(scoreLabel, Pos.CENTER);
         root.setTop(scoreLabel);
 
-        HBox controls = new HBox(10);
-        controls.setAlignment(Pos.CENTER);
-        Button up    = new Button("Up");    up.setOnAction(e -> controller.moveUp());
-        Button down  = new Button("Down");  down.setOnAction(e -> controller.moveDown());
-        Button left  = new Button("Left");  left.setOnAction(e -> controller.moveLeft());
-        Button right = new Button("Right"); right.setOnAction(e -> controller.moveRight());
-        controls.getChildren().addAll(up, down, left, right);
-        root.setBottom(controls);
+        // D-Pad button layout
+        VBox dpad = new VBox(10);
+        HBox middleRow = new HBox(10);
+
+        Button up    = createStyledButton("↑", () -> controller.moveUp());
+        Button down  = createStyledButton("↓", () -> controller.moveDown());
+        Button left  = createStyledButton("←", () -> controller.moveLeft());
+        Button right = createStyledButton("→", () -> controller.moveRight());
+
+        middleRow.getChildren().addAll(left, right);
+        middleRow.setAlignment(Pos.CENTER);
+
+        dpad.getChildren().addAll(up, middleRow, down);
+        dpad.setAlignment(Pos.CENTER);
+        dpad.setPadding(new Insets(15));
+
+        root.setBottom(dpad);
 
         return root;
+    }
+
+    private Button createStyledButton(String text, Runnable action) {
+        Button btn = new Button(text);
+        btn.setStyle("-fx-font-size: 18px; -fx-padding: 10px 15px; -fx-background-color: #3a3a3a; -fx-text-fill: white;");
+        btn.setOnMouseEntered(e -> btn.setStyle("-fx-font-size: 18px; -fx-padding: 10px 15px; -fx-background-color: #666; -fx-text-fill: white;"));
+        btn.setOnMouseExited(e -> btn.setStyle("-fx-font-size: 18px; -fx-padding: 10px 15px; -fx-background-color: #3a3a3a; -fx-text-fill: white;"));
+        btn.setOnAction(e -> action.run());
+        return btn;
     }
 
     private String getSymbol(Piece p) {
@@ -76,7 +93,7 @@ public class GameView implements FXComponent {
         } else if (p instanceof Exit) {
             return "X";
         } else {
-            return "?"; // Unknown piece
+            return "?";
         }
     }
 
