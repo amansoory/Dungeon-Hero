@@ -9,6 +9,7 @@ import com.comp301.a08dungeon.view.AppLauncher;
 // H is the hero
 // $ is the label for treasure
 
+
 public class Main {
   public static void main(String[] args) {
     Application.launch(AppLauncher.class);

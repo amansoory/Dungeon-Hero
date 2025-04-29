@@ -12,7 +12,7 @@ import javafx.geometry.Pos;
 public class TitleScreenView implements FXComponent {
     private final Controller controller;
     private final Model model;
-    private final View view; // For theme toggle
+    private final View view;
 
     public TitleScreenView(Controller controller, Model model, View view) {
         this.controller = controller;
@@ -43,15 +43,15 @@ public class TitleScreenView implements FXComponent {
         );
 
         Button startButton = new Button("Start Game");
-        startButton.setStyle("-fx-font-size: 18px; -fx-background-color: #3a3a3a; -fx-text-fill: white;");
-        startButton.setOnMouseEntered(e -> startButton.setStyle("-fx-font-size: 18px; -fx-background-color: #666666; -fx-text-fill: white;"));
-        startButton.setOnMouseExited(e -> startButton.setStyle("-fx-font-size: 18px; -fx-background-color: #3a3a3a; -fx-text-fill: white;"));
+        startButton.setStyle("-fx-font-size: 18px; -fx-background-color: #2e7d32; -fx-text-fill: white; -fx-background-radius: 10;");
+        startButton.setOnMouseEntered(e -> startButton.setStyle("-fx-font-size: 18px; -fx-background-color: #388e3c; -fx-text-fill: white; -fx-background-radius: 10;"));
+        startButton.setOnMouseExited(e -> startButton.setStyle("-fx-font-size: 18px; -fx-background-color: #2e7d32; -fx-text-fill: white; -fx-background-radius: 10;"));
         startButton.setOnAction(e -> controller.startGame());
 
         ToggleButton toggleTheme = new ToggleButton("Switch Mode");
-        toggleTheme.setStyle("-fx-font-size: 16px; -fx-background-color: #3a3a3a; -fx-text-fill: white;");
-        toggleTheme.setOnMouseEntered(e -> toggleTheme.setStyle("-fx-font-size: 16px; -fx-background-color: #666666; -fx-text-fill: white;"));
-        toggleTheme.setOnMouseExited(e -> toggleTheme.setStyle("-fx-font-size: 16px; -fx-background-color: #3a3a3a; -fx-text-fill: white;"));
+        toggleTheme.setStyle("-fx-font-size: 16px; -fx-background-color: #3a3a3a; -fx-text-fill: white; -fx-background-radius: 10;");
+        toggleTheme.setOnMouseEntered(e -> toggleTheme.setStyle("-fx-font-size: 16px; -fx-background-color: #666666; -fx-text-fill: white; -fx-background-radius: 10;"));
+        toggleTheme.setOnMouseExited(e -> toggleTheme.setStyle("-fx-font-size: 16px; -fx-background-color: #3a3a3a; -fx-text-fill: white; -fx-background-radius: 10;"));
         toggleTheme.setOnAction(e -> view.toggleMode());
 
         root.getChildren().addAll(title, lastScore, startButton, toggleTheme);
