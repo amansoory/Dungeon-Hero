@@ -17,13 +17,11 @@ public class AppLauncher extends Application {
     public void start(Stage stage) {
         stage.setTitle("Arman's Dungeon Crawler");
 
-        // MVC setup
         Model model = new ModelImpl(WIDTH, HEIGHT);
         Controller controller = new ControllerImpl(model);
         View view = new View(controller, model, stage, WIDTH, HEIGHT);
         model.addObserver(view);
 
-        // initial scene
         Scene scene = new Scene(view.render(), WIDTH, HEIGHT);
         scene.getStylesheets().add("dungeon.css");
         stage.setScene(scene);
