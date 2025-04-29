@@ -8,9 +8,8 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-
 public class AppLauncher extends Application {
-    private static final int WIDTH  = 600;
+    private static final int WIDTH = 600;
     private static final int HEIGHT = 400;
 
     @Override
@@ -26,9 +25,5 @@ public class AppLauncher extends Application {
         scene.getStylesheets().add("dungeon.css");
         stage.setScene(scene);
         stage.show();
-    }
-
-    public static void main(String[] args) {
-        launch(args);
     }
 }
